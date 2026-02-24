@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "es2022",
+        "skipLibCheck": true,
+        "allowJs": true,
+        "strict": true,
+        "strictPropertyInitialization": false,
+        "moduleResolution": "node",
+        "rootDir": "./webapp",
+        "outDir": "./dist",
+        "baseUrl": "./",
+        "paths": {
+            "hcm/fio/myexternalorganization2/*": [
+                "./webapp/*"
+            ]
+        },
+        "typeRoots": [
+            "./node_modules/@types",
+            "./node_modules/@sapui5/types"
+        ]
+    },
+    "include": [
+        "./webapp/**/*",
+        "./../hcm.fio.lib.commons1/*.d.ts"
+    ]
+}

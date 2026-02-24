@@ -1,0 +1,260 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "hcm.fio.myexternalorganization2",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.3",
+      "toolsId": "77bc03c6-76bb-4791-942e-69a4e44bea5a"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/ui_hcmmyextorganization/srvd/sap/hcmmyextorganization/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.01"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "hcm.fio.myexternalorganization2.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "Root99ObjectPage",
+          "target": "Root99ObjectPage"
+        },
+        {
+          "pattern": "Root99({key}):?query:",
+          "name": "Root99ObjectPage",
+          "target": "Root99ObjectPage"
+        },
+        { 
+          "pattern": "Root99({key})/_Subtype0001({key2}):?query:",
+          "name": "99_Subtype_0001ObjectPage",
+          "target": "99_Subtype_0001ObjectPage"
+        },
+        {
+          "pattern": "Root99({key})/_Subtype0002({key2}):?query:",
+          "name": "99_Subtype_0002ObjectPage",
+          "target": "99_Subtype_0002ObjectPage"
+        }
+      ],
+      "targets": {
+          "Root99ObjectPage": {
+              "type": "Component",
+              "id": "Root99ObjectPage",
+              "name": "sap.fe.templates.ObjectPage",
+              "options": {
+                  "settings": {
+                      "enhanceI18n": "i18n/customI18n.properties",
+                      "editableHeaderContent": false,
+                      "contextPath": "/Root99",
+                      "content": {
+                          "header": {
+                              "actions": {
+                                  "concurrentEmploymentButton": {
+                                      "press": ".extension.hcm.fio.myexternalorganization2.ext.controller.ObjectPageExtension.onConcurrentEmploymentButtonPress",
+                                      "enabled": "{= ${ui>/editMode} === 'Display'}",
+                                      "visible": true
+                                  }
+                              }
+                          }
+                      },
+                      "sectionLayout": "Page",
+                      "navigation": {
+                          "_Subtype0001": {
+                              "detail": {
+                                  "route": "99_Subtype_0001ObjectPage"
+                              }
+                          },
+                          "_Subtype0002": {
+                              "detail": {
+                                  "route": "99_Subtype_0002ObjectPage"
+                              }
+                          }
+                      },
+                      "controlConfiguration": {
+                          "_Subtype0001/@com.sap.vocabularies.UI.v1.LineItem#Subtype_0001": {
+                              "tableSettings": {
+                                  "enhanceI18n": "i18n/customI18n.properties",
+                                  "enableExport": false,
+                                  "enableAddCardToInsights": false,
+                                  "disableCopyToClipboard": true,
+                                  "selectionMode": "Single",
+                                  "type": "ResponsiveTable",
+                                  "creationMode": {
+                                      "name": "NewPage"
+                                  },
+                                  "enablePaste": false,
+                                  "personalization": {
+                                      "column": false,
+                                      "filter": false,
+                                      "sort": false
+                                  },
+                                  "quickVariantSelection": {
+                                      "hideTableTitle": false,
+                                      "showCounts": false
+                                  }
+                              }
+                          },
+                          "_Subtype0002/@com.sap.vocabularies.UI.v1.LineItem#Subtype_0002": {
+                              "tableSettings": {
+                                  "enhanceI18n": "i18n/customI18n.properties",
+                                  "enableExport": false,
+                                  "enableAddCardToInsights": false,
+                                  "disableCopyToClipboard": true,
+                                  "selectionMode": "Single",
+                                  "type": "ResponsiveTable",
+                                  "creationMode": {
+                                      "name": "NewPage"
+                                  },
+                                  "enablePaste": false,
+                                  "personalization": {
+                                      "column": false,
+                                      "filter": false,
+                                      "sort": false
+                                  },
+                                  "quickVariantSelection": {
+                                      "hideTableTitle": false,
+                                      "showCounts": false
+                                  }
+                              }
+                          }
+                      },
+                      "variantManagement": "None"
+                  }
+              }
+          },
+          "99_Subtype_0001ObjectPage": {
+              "type": "Component",
+              "id": "99_Subtype_0001ObjectPage",
+              "name": "sap.fe.templates.ObjectPage",
+              "options": {
+                  "settings": {
+                      "enhanceI18n": "i18n/customI18n.properties",
+                      "editableHeaderContent": false,
+                      "entitySet": "Child99"
+                  }
+              }
+          },
+          "99_Subtype_0002ObjectPage": {
+              "type": "Component",
+              "id": "99_Subtype_0002ObjectPage",
+              "name": "sap.fe.templates.ObjectPage",
+              "options": {
+                  "settings": {
+                      "enhanceI18n": "i18n/customI18n.properties",
+                      "editableHeaderContent": false,
+                      "entitySet": "Child99"
+                  }
+              }
+          }
+      }
+    },
+    "extends": {
+        "extensions": {
+            "sap.ui.controllerExtensions": {
+                "sap.fe.templates.ObjectPage.ObjectPageController": {
+                    "controllerName": "hcm.fio.myexternalorganization2.ext.controller.ObjectPageExtension"
+                }
+            }
+        }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "hideDraft": {
+                "enabled": true,
+                "stayOnCurrentPageAfterSave": false,
+                "stayOnCurrentPageAfterCancel": false,
+                "hideCreateNext": true
+            },
+            "share": {
+                "showSendEmail": false,
+                "teams": {
+                    "showMsTeamsOptions": false
+                },
+                "showCollaborationManager": false
+            }
+    }
+  }
+}
