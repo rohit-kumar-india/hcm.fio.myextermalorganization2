@@ -7,6 +7,7 @@
     "applicationVersion": {
       "version": "0.0.1"
     },
+    "ach": "PA-FIO-PER",
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
     "resources": "resources.json",
@@ -52,6 +53,23 @@
       "phone": true
     }
   },
+  "sap.fe": {
+    "app": {
+      "hideDraft": {
+        "enabled": true,
+        "stayOnCurrentPageAfterSave": false,
+        "stayOnCurrentPageAfterCancel": false,
+        "hideCreateNext": true
+      },
+      "share": {
+        "showSendEmail": false,
+        "teams": {
+            "showMsTeamsOptions": false
+        },
+        "showCollaborationManager": false
+      }
+    }
+  },
   "sap.ui5": {
     "flexEnabled": true,
     "dependencies": {
@@ -59,7 +77,13 @@
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
-        "sap.fe.templates": {}
+        "sap.fe.templates": {},
+        "sap.ushell": {
+          "lazy": false
+        },
+        "hcm.fio.lib.commons1": {
+          "lazy": false
+        }
       }
     },
     "contentDensities": {
@@ -123,7 +147,7 @@
                   "settings": {
                       "enhanceI18n": "i18n/customI18n.properties",
                       "editableHeaderContent": false,
-                      "contextPath": "/Root99",
+                      "entitySet": "Root99",
                       "content": {
                           "header": {
                               "actions": {
@@ -158,6 +182,7 @@
                                   "selectionMode": "Single",
                                   "type": "ResponsiveTable",
                                   "creationMode": {
+                                    "createAtEnd": true,
                                       "name": "NewPage"
                                   },
                                   "enablePaste": false,
@@ -181,6 +206,7 @@
                                   "selectionMode": "Single",
                                   "type": "ResponsiveTable",
                                   "creationMode": {
+                                    "createAtEnd": true,
                                       "name": "NewPage"
                                   },
                                   "enablePaste": false,
@@ -239,22 +265,5 @@
   "sap.fiori": {
     "registrationIds": [],
     "archeType": "transactional"
-  },
-  "sap.fe": {
-    "app": {
-      "hideDraft": {
-                "enabled": true,
-                "stayOnCurrentPageAfterSave": false,
-                "stayOnCurrentPageAfterCancel": false,
-                "hideCreateNext": true
-            },
-            "share": {
-                "showSendEmail": false,
-                "teams": {
-                    "showMsTeamsOptions": false
-                },
-                "showCollaborationManager": false
-            }
-    }
   }
 }
